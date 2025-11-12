@@ -1,0 +1,101 @@
+/* ========== BASIC ========== */
+:root{
+  --container: 1100px;
+  --accent: #e6f8fb;
+  --accent-2: #e8f3ff;
+  --highlight: #00a3ff;
+  --muted:#6b7280;
+  --card-bg:#f8fdff;
+  --rounded:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: "Poppins", system-ui, -apple-system, "Helvetica Neue", Arial;
+  margin:0;
+  background:#111; /* dark bg around page to match your screenshot frame */
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* center page area */
+.page-wrap{
+  max-width:var(--container);
+  margin:28px auto;
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 0 0 6px #ff00ff10 inset, 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ========== HEADER ========== */
+.site-header{background:#fff;border-bottom:1px solid #f1f1f1;position:sticky;top:0;z-index:40}
+.header-inner{display:flex;align-items:center;gap:20px;padding:18px 28px;justify-content:space-between}
+.logo{font-weight:700;font-size:18px;color:#0b1220}
+.nav a{margin:0 10px;color:#4b5563;text-decoration:none;font-weight:500;font-size:14px}
+.socials .s{display:inline-block;margin-left:10px;font-size:13px;color:#6b7280}
+
+/* ========== CATEGORIES ========== */
+.container{width:90%;max-width:var(--container);margin:0 auto;padding:28px 0}
+.section-title{font-size:22px;margin-bottom:18px;color:#111;font-weight:600}
+.cat-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.cat{background:linear-gradient(180deg,#fff,#fbfffc);padding:18px;border-radius:14px;width:110px;text-align:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+.cat-ico{font-size:28px;margin-bottom:8px}
+.cat-name{font-size:13px;color:#374151}
+
+/* ========== INTRO ========== */
+.intro{padding:10px 0 30px;text-align:center}
+.main-title{font-size:26px;color:#111;margin:4px 0 10px}
+.lead{max-width:720px;margin:0 auto;color:var(--muted);font-size:14px}
+
+/* ========== GRID / CARDS ========== */
+.recipes{padding:14px 0 34px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  justify-items:stretch;
+  align-items:start;
+}
+
+/* card */
+.card{background:var(--card-bg);border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(16,24,40,0.06);display:flex;flex-direction:column;position:relative}
+.img-wrap{position:relative}
+.img-wrap img{display:block;width:100%;height:190px;object-fit:cover;border-bottom:1px solid rgba(0,0,0,0.04)}
+.fav{position:absolute;right:12px;top:12px;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#ef4444;box-shadow:0 6px 16px rgba(16,24,40,0.06);cursor:pointer}
+.card-body{padding:12px 14px 18px}
+.card h3{font-size:15px;margin:6px 0;color:#111}
+.card .meta{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* accent border effect for selected card (demo) */
+.card.active{box-shadow:0 10px 26px rgba(0,160,255,0.12);border:3px solid #d7f1ff}
+
+/* ========== SUBSCRIBE ========== */
+.subscribe{background:#eaf8ff;padding:28px;border-radius:12px;margin:18px 0 28px}
+.subscribe-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1000px;margin:0 auto}
+.sub-left h3{margin:0;font-size:20px;color:#111}
+.sub-left p{margin:6px 0 0;color:var(--muted)}
+.sub-form{display:flex;gap:10px}
+.sub-form input{padding:12px 14px;border-radius:999px;border:1px solid rgba(0,0,0,0.08);min-width:260px}
+.sub-form button{padding:12px 18px;border-radius:999px;border:none;background:#0ea5ff;color:#fff;font-weight:600;cursor:pointer}
+
+/* ========== FOOTER ========== */
+.site-footer{background:#fff;border-top:1px solid #f1f1f1;padding:18px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 28px}
+.footer-links a{margin-left:14px;color:#6b7280;text-decoration:none;font-size:14px}
+copyright{display:block;text-align:center;padding:10px 0;color:var(--muted)}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .page-wrap{margin:18px}
+}
+@media (max-width:640px){
+  .container{width:94%}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:10px}
+  .nav{order:3}
+  .grid{grid-template-columns:1fr}
+  .subscribe-inner{flex-direction:column;align-items:stretch}
+  .img-wrap img{height:220px}
+}
